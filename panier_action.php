@@ -49,7 +49,8 @@ if ($action === 'valider') {
     }
 
     if (!isset($_SESSION['idClient'])) {
-        header("location:index.php?page=connexion_client&erreur=Connectez-vous pour commander");
+        // urlencode() encode le message pour qu'il ne puisse pas modifier l'URL de redirection
+        header("location:index.php?page=connexion_client&erreur=" . urlencode("Connectez-vous pour commander"));
         exit();
     }
 
@@ -68,6 +69,7 @@ if ($action === 'valider') {
 
     $_SESSION['panier'] = [];
 
-    header("location:index.php?page=commande_succes&num=" . $noCommande);
+    // Le numéro de commande vient de la base de données : urlencode() l'encode avant de l'ajouter à l'URL
+    header("location:index.php?page=commande_succes&num=" . urlencode($noCommande));
     exit();
 }

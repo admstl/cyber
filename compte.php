@@ -7,7 +7,8 @@ require_once("gestion_secrets.php");
 
 // Si dans la session l'id client et vide alors ça redirige vers la page de connexion
 if (!isset($_SESSION['idClient'])) {
-    header("Location: index.php?page=connexion_client&erreur=Veuillez vous connecter");
+    // urlencode() encode le message pour qu'il ne puisse pas modifier l'URL de redirection
+    header("Location: index.php?page=connexion_client&erreur=" . urlencode("Veuillez vous connecter"));
     exit();
 }
 

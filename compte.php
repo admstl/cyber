@@ -36,10 +36,10 @@ $reqCommandes->execute([$idClient]);
 $commandes = $reqCommandes->fetchAll(PDO::FETCH_ASSOC);
 
 // Déchiffrement des données personnelles (avec gestion des valeurs vides ou nulles)
-$nomClair = !empty($client['nom']) ? dechiffrer_donnee($client['nom'], $cle_chiffrement) : '';
-$prenomClair = !empty($client['prenom']) ? dechiffrer_donnee($client['prenom'], $cle_chiffrement) : '';
-$mailClair = !empty($client['mail']) ? dechiffrer_donnee($client['mail'], $cle_chiffrement) : 'Non renseigné';
-$telClair = !empty($client['telephone']) ? dechiffrer_donnee($client['telephone'], $cle_chiffrement) : 'Non renseigné';
+$nomClair = !empty($client['nom']) ? dechiffrer_donnee($client['nom']) : '';
+$prenomClair = !empty($client['prenom']) ? dechiffrer_donnee($client['prenom']) : '';
+$mailClair = !empty($client['mail']) ? dechiffrer_donnee($client['mail']) : 'Non renseigné';
+$telClair = !empty($client['telephone']) ? dechiffrer_donnee($client['telephone']) : 'Non renseigné';
 ?>
 
 <div class="container my-5">

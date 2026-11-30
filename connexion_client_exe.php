@@ -44,9 +44,12 @@ try {
         $raison = "compte_inexistant";
     }
 
-    $hash = $resultat ? $resultat['mdp'] : hasher_mdp('mot_de_passe_factice');
+    // Si le pseudo n'existe pas, on vérifie quand même un faux hash avec un faux sel
+    // pour que le temps de réponse ne révèle pas si le compte existe
+    $sel = $resultat ? $resultat['sel'] : generer_sel();
+    $hash = $resultat ? $resultat['mdp'] : hasher_mdp('mot_de_passe_factice', $sel);
 
-    if (verifier_mdp($mdp, $hash) && $resultat) {
+    if (verifier_mdp($mdp, $sel, $hash) && $resultat) {
         session_regenerate_id(true);
         $_SESSION['login'] = $resultat['pseudo'];
         $_SESSION['idClient'] = $resultat['idClient'];

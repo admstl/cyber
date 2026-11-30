@@ -87,18 +87,17 @@ try {
         retour_formulaire("Ce pseudo est déjà utilisé");
     }
     // Le pseudo reste en clair car il sert à se connecter
-    $mdpHache = hasher_mdp($mdp);
-    $nomChiffre = chiffrer_donnee($nom, $cle_chiffrement);
-    $prenomChiffre = chiffrer_donnee($prenom, $cle_chiffrement);
-    // Le mail et le téléphone ne sont chiffrés que s'ils ont été renseignés
-    $mailChiffre = $mail !== null ? chiffrer_donnee($mail, $cle_chiffrement) : null;
-    $telChiffre = $telephone !== null ? chiffrer_donnee($telephone, $cle_chiffrement) : null;
+    $sel = generer_sel();
+    $mdpHache = hasher_mdp($mdp, $sel);
+    $nomChiffre = chiffrer_donnee($nom);
+    $prenomChiffre = chiffrer_donnee($prenom);
+    $mailChiffre = $mail !== null ? chiffrer_donnee($mail) : null;
+    $telChiffre = $telephone !== null ? chiffrer_donnee($telephone) : null;
 
-    // Ajoute le nouveau client dans la table client
-    $insertSQL = "INSERT INTO client (nom, prenom, pseudo, mdp, mail, telephone)
-                  VALUES (?, ?, ?, ?, ?, ?)";
+    $insertSQL = "INSERT INTO client (nom, prenom, pseudo, mdp, sel, mail, telephone)
+              VALUES (?, ?, ?, ?, ?, ?, ?)";
     $stmtInsert = $mon_pdo->prepare($insertSQL);
-    $stmtInsert->execute([$nomChiffre, $prenomChiffre, $pseudo, $mdpHache, $mailChiffre, $telChiffre]);
+    $stmtInsert->execute([$nomChiffre, $prenomChiffre, $pseudo, $mdpHache, $sel, $mailChiffre, $telChiffre]);
 
     // Id du client qui vient d'être créé
     $idClient = $mon_pdo->lastInsertId();

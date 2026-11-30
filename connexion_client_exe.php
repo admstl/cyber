@@ -26,13 +26,16 @@ if (!valider_pseudo($pseudo) || $mdp === "" || strlen($mdp) > 128) {
 }
 
 try {
-    $stmt = $mon_pdo->prepare("SELECT idClient, pseudo, mdp FROM client WHERE pseudo = ?");
+    $stmt = $mon_pdo->prepare("SELECT idClient, pseudo, mdp, sel FROM client WHERE pseudo = ?");
     $stmt->execute([$pseudo]);
     $resultat = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    $hash = $resultat ? $resultat['mdp'] : hasher_mdp('mot_de_passe_factice');
+    // Si le pseudo n'existe pas, on vérifie quand même un faux hash avec un faux sel
+    // pour que le temps de réponse ne révèle pas si le compte existe
+    $sel = $resultat ? $resultat['sel'] : generer_sel();
+    $hash = $resultat ? $resultat['mdp'] : hasher_mdp('mot_de_passe_factice', $sel);
 
-    if (verifier_mdp($mdp, $hash) && $resultat) {
+    if (verifier_mdp($mdp, $sel, $hash) && $resultat) {
         session_regenerate_id(true);
         $_SESSION['login'] = $resultat['pseudo'];
         $_SESSION['idClient'] = $resultat['idClient'];

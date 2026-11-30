@@ -35,19 +35,19 @@ if (!valider_pseudo($pseudo) || $mdp === "" || strlen($mdp) > 128) {
 $raison = "mot_de_passe_incorrect";
 
 try {
-    $stmt = $mon_pdo->prepare("SELECT idClient, pseudo, mdp FROM client WHERE pseudo = ?");
+    $stmt = $mon_pdo->prepare("SELECT idClient, pseudo, mdp, sel FROM client WHERE pseudo = ?");
     $stmt->execute([$pseudo]);
     $resultat = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    // Le pseudo n'existe pas on le note pour le journal
-    if (!$resultat) {
-        $raison = "compte_inexistant";
-    }
 
     // Si le pseudo n'existe pas, on vérifie quand même un faux hash avec un faux sel
     // pour que le temps de réponse ne révèle pas si le compte existe
     $sel = $resultat ? $resultat['sel'] : generer_sel();
     $hash = $resultat ? $resultat['mdp'] : hasher_mdp('mot_de_passe_factice', $sel);
+
+    // Le pseudo n'existe pas on le note pour le journal
+    if (!$resultat) {
+        $raison = "compte_inexistant";
+    }
 
     if (verifier_mdp($mdp, $sel, $hash) && $resultat) {
         session_regenerate_id(true);

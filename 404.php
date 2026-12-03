@@ -2,7 +2,7 @@
 // Définit le code de statut HTTP à 404
 http_response_code(404);
 
-// Dossier du site : sert à garder les liens et Style.css valides quand 404.php est affichée par Apache pour une adresse inexistante
+// Dossier du site sert à garder les liens et Style.css valides quand 404.php est affichée par Apache pour une adresse inexistante
 $base_url = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\') . '/';
 $titre_page = 'Page non trouvée - Erreur 404';
 

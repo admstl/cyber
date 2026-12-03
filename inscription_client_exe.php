@@ -123,4 +123,3 @@ $_SESSION['role'] = 'client';
 // Redirige vers l'accueil avec un message de réussite
 // urlencode() encode le message pour qu'il ne puisse pas modifier l'URL de redirection
 header("location:index.php?page=accueil&succes=" . urlencode("Inscription reussie"));
-exit();

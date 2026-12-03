@@ -16,7 +16,6 @@ if ($action === 'ajouter' && $id > 0) {
         $_SESSION['panier'][$id] = 1;
     }
     header("location:index.php?page=panier");
-    exit();
 }
 
 if ($action === 'moins' && $id > 0) {
@@ -27,19 +26,16 @@ if ($action === 'moins' && $id > 0) {
         }
     }
     header("location:index.php?page=panier");
-    exit();
 }
 
 if ($action === 'supprimer' && $id > 0) {
     unset($_SESSION['panier'][$id]);
     header("location:index.php?page=panier");
-    exit();
 }
 
 if ($action === 'vider') {
     $_SESSION['panier'] = [];
     header("location:index.php?page=panier");
-    exit();
 }
 
 if ($action === 'valider') {
@@ -71,5 +67,4 @@ if ($action === 'valider') {
 
     // Le numéro de commande vient de la base de données : urlencode() l'encode avant de l'ajouter à l'URL
     header("location:index.php?page=commande_succes&num=" . urlencode($noCommande));
-    exit();
 }

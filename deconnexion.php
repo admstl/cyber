@@ -6,4 +6,3 @@ unset($_SESSION['role']);
 unset($_SESSION['idClient']);
 // Redirection vers la page d'accueil
 header("location:index.php?page=accueil");
-exit();

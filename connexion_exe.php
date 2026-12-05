@@ -27,14 +27,16 @@ if ($login === "" || strlen($login) > 15 || !valider_pseudo($login)
 
 // Le try/catch prévoit une panne de la base de données
 try {
-    $stmt = $mon_pdo->prepare("SELECT login, role, mdp FROM users WHERE login = ?");
+    $stmt = $mon_pdo->prepare("SELECT login, role, mdp, sel FROM users WHERE login = ?");
     $stmt->execute([$login]);
     $resultat = $stmt->fetch(PDO::FETCH_ASSOC);
 
     // Si l'utilisateur n'existe pas on vérifie quand même un faux hash pour que le temps de réponse ne révèle pas si le login existe
-    $hash = $resultat ? $resultat['mdp'] : hasher_mdp('mot_de_passe_factice');
+    // Le sel du compte est lu dans la base (un faux sel est utilisé si le compte n'existe pas)
+    $sel = $resultat ? $resultat['sel'] : generer_sel();
+    $hash = $resultat ? $resultat['mdp'] : hasher_mdp('mot_de_passe_factice', $sel);
 
-    if (verifier_mdp($mdp, $hash) && $resultat) {
+    if (verifier_mdp($mdp, $sel, $hash) && $resultat) {
         session_regenerate_id(true);
         $_SESSION['login'] = $resultat['login'];
         $_SESSION['role'] = $resultat['role'];

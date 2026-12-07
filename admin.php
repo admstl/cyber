@@ -33,8 +33,8 @@ $resultat = $reponse->fetchAll();
         ?>
             <tr>
                 <td><?php echo $user['login'] ?></td>
-                <td><?php echo dechiffrer_donnee($user['nom'], $cle_chiffrement) ?></td>
-                <td><?php echo dechiffrer_donnee($user['prenom'], $cle_chiffrement) ?></td>
+                <td><?php echo dechiffrer_donnee($user['nom']) ?></td>
+                <td><?php echo dechiffrer_donnee($user['prenom']) ?></td>
                 <td><?php echo $user['role'] ?></td>
             </tr>
         <?php } ?>

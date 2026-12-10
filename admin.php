@@ -1,4 +1,9 @@
 <?php
+// Seul un administrateur connecté peut voir cette page
+if (($_SESSION['role'] ?? '') !== 'adm') {
+    echo "Accès refusé";
+    return;
+}
 require_once("info_bdd.php");
 ?>
 

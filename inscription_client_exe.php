@@ -116,6 +116,7 @@ try {
 }
 
 // Connecte directement le client après son inscription
+session_regenerate_id(true);
 $_SESSION['login'] = $pseudo;
 $_SESSION['idClient'] = $idClient;
 $_SESSION['role'] = 'client';

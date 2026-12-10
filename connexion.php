@@ -3,11 +3,11 @@
         <h1 style="margin: 20px;">Connexion à la partie "Administration"</h1>
         <div>
             <label for="nom">Login :</label>
-            <input name="login" type="login" id="login">
+            <input name="login" type="login" id="login" required>
         </div>
         <div>
             <label>Mot de passe :</label>
-            <input type="password" id="password" name="password">
+            <input type="password" id="password" name="password" required>
         </div>
         <div>
             <button type="submit">Valider</button>

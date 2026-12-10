@@ -141,14 +141,12 @@ function drawCaptcha() {
     }
 }
 
-// Vérifie le texte saisi : si le captcha est bon, le formulaire est envoyé
+// Vérifie le texte saisi : si le captcha est bon, il est marqué comme validé (le formulaire n'est pas envoyé ici, la page n'est donc pas rechargée)
 function validateCaptcha() {
     if (userInput.value.trim().toUpperCase() === currentCaptcha) {
         captchaOk = true;
-        message.textContent = 'Captcha valide';
+        message.textContent = 'Captcha valide, vous pouvez envoyer le message';
         message.style.color = 'green';
-        // Envoie le formulaire : onsubmit revérifie les coordonnées avant l'envoi réel
-        document.getElementById('formContact').requestSubmit();
     } else {
         captchaOk = false;
         message.textContent = 'Captcha incorrect, réessayez';
